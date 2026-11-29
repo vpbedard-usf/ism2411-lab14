@@ -1,6 +1,6 @@
-#1. 
-#2. 
-#3. 
+#1. Filling is the most ambiguous, as it can be done in various ways (mean, median, mode, forward fill, backward fill, etc.) and the choice depends on the context of the data and the analysis goals.
+#2. My comments are clear and concise, providing specific reasons for each data cleaning step and the implications of those steps on the dataset's integrity and analysis potential.
+#3. There were several missing values in this dataset, which are now handled by dropping rows with missing critical identifiers and filling numeric gaps with the mean.
 import pandas as pd
 print("exercise 1")
 df = pd.read_csv("data/messy_sales.csv")
