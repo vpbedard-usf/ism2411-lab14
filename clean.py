@@ -42,3 +42,19 @@ print(f"Duplicate rows found: {duplicate_count}")
 if duplicate_count > 0:
     df = df.drop_duplicates().copy()
 print(f"Shape after removing duplicates: {df.shape}")
+print("exercise 6")
+print(df.describe())
+#The minimum revenue is negative, which is suspicious
+#This could indicate data entry errors or returns that haven't been properly accounted for
+#The maximum revenue is extremely high
+#This could be due to a few high-value transactions or potential outliers that need further investigation
+df = df[df["quantity_sold"] != 9999].copy()
+print(f"Shape after removing placeholder quantities (9999): {df.shape}")
+print("exercise 7")
+import os
+os.makedirs("data", exist_ok=True)
+df.to_csv("data/clean_sales.csv", index=False)
+df_reloaded_default = pd.read_csv("data/clean_sales.csv")
+df_reloaded_default.info()
+df_clean = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+df_clean.info()
