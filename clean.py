@@ -22,3 +22,23 @@ for col in numeric_cols:
 print(f"Shape after handling missing values: {df.shape}")
 #Without a unique order ID, we cannot accurately analyze the data, so we drop rows with missing order IDs
 #Filling small gaps in numeric columns with the mean is a common practice to maintain the dataset's integrity while minimizing skew
+print("exercise 4")
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+nat_count = df["order_date"].isna().sum()
+print(f"Number of NaT values in 'order_date' after conversion: {nat_count}")
+df["unit_price"] = (
+    df["unit_price"]
+    .astype(str)
+    .str.replace("$", "", regex=False)
+    .str.replace(",", "", regex=False)
+    .astype(float)
+)
+df["quantity_sold"] = df["quantity_sold"].round().astype(int)
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+print(df.dtypes)
+print("exercise 5")
+duplicate_count = df.duplicated().sum()
+print(f"Duplicate rows found: {duplicate_count}")
+if duplicate_count > 0:
+    df = df.drop_duplicates().copy()
+print(f"Shape after removing duplicates: {df.shape}")
